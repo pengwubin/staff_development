@@ -1,0 +1,211 @@
+﻿{
+    "source":  "dify-workflow",
+    "analysis":  {
+                     "source":  "dify-workflow",
+                     "modelVersion":  "employee_growth_v1.4",
+                     "generatedAt":  "2026-07-03T15:20:40.154277Z",
+                     "overall":  79,
+                     "dataQuality":  {
+                                         "completeness":  0.8,
+                                         "confidence":  0.75,
+                                         "missingFields":  [
+
+                                                           ],
+                                         "riskNotes":  [
+                                                           "交付和协作维度证据不足，得分受限（最高75）",
+                                                           "员工尚处于业务执行层，缺乏团队管理和战略规划经验，与目标岗位（海外市场经理/外贸经理）存在明显能力差距",
+                                                           "专业能力和业务理解有基础但深度不足，需提升行业研究、ROI分析和大客户解决方案能力"
+                                                       ]
+                                     },
+                     "dimensions":  [
+                                        {
+                                            "key":  "professional",
+                                            "label":  "专业能力",
+                                            "score":  85,
+                                            "level":  "稳定优势",
+                                            "confidence":  0.8,
+                                            "summary":  "拥有多个项目（B2B客户开发、BD、网络推广）及绩效反馈，掌握客户开发、广告投放、订单管理等专业方法，可量化成果（年均销售额35万美元，利润率50%以上），但销售漏斗数据管理和行业研究深度有待加强，与目标岗位的战略专业能力仍有差距。",
+                                            "evidence":  [
+                                                             "{\"sourceType\": \"project\", \"sourceId\": \"p-004\"}",
+                                                             "{\"sourceType\": \"project\", \"sourceId\": \"p-005\"}",
+                                                             "{\"sourceType\": \"project\", \"sourceId\": \"p-006\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-007\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-008\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-010\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-011\"}",
+                                                             "{\"sourceType\": \"education\", \"sourceId\": \"edu\"}"
+                                                         ],
+                                            "risk":  "",
+                                            "suggestion":  "",
+                                            "icon":  "◇",
+                                            "color":  "#0f766e"
+                                        },
+                                        {
+                                            "key":  "delivery",
+                                            "label":  "项目交付",
+                                            "score":  75,
+                                            "level":  "可发展",
+                                            "confidence":  0.6,
+                                            "summary":  "证据不足：仅包含订单全流程管理和一次订单进度跟踪，缺乏项目目标拆解、风险闭环等复杂交付能力。当前角色偏执行，未展示多项目并行或周期管理。根据保护规则，证据不足维度最高75分。",
+                                            "evidence":  [
+                                                             "{\"sourceType\": \"project\", \"sourceId\": \"p-004\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-009\"}"
+                                                         ],
+                                            "risk":  "",
+                                            "suggestion":  "",
+                                            "icon":  "▣",
+                                            "color":  "#2563eb"
+                                        },
+                                        {
+                                            "key":  "collaboration",
+                                            "label":  "沟通协作",
+                                            "score":  74,
+                                            "level":  "可发展",
+                                            "confidence":  0.6,
+                                            "summary":  "证据不足：仅有一次BD客户会议邀约和一次跨部门协同反馈，缺乏多部门协作或影响他人的案例。英文沟通成熟是优势，但协作深度和广度不够。根据保护规则，证据不足维度最高75分。",
+                                            "evidence":  [
+                                                             "{\"sourceType\": \"project\", \"sourceId\": \"p-005\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-009\"}"
+                                                         ],
+                                            "risk":  "",
+                                            "suggestion":  "",
+                                            "icon":  "◎",
+                                            "color":  "#d97706"
+                                        },
+                                        {
+                                            "key":  "learning",
+                                            "label":  "学习成长",
+                                            "score":  78,
+                                            "level":  "可发展",
+                                            "confidence":  0.7,
+                                            "summary":  "有明确的复盘迭代行为（话术优化、广告复盘），参加培训和学习记录，发展意愿强。但学习成果尚未系统沉淀为方法，迁移能力尚不明显。评分处于可发展区间。",
+                                            "evidence":  [
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-008\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-010\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-012\"}",
+                                                             "{\"sourceType\": \"education\", \"sourceId\": \"edu\"}",
+                                                             "{\"sourceType\": \"learning\", \"sourceId\": \"learn\"}"
+                                                         ],
+                                            "risk":  "",
+                                            "suggestion":  "",
+                                            "icon":  "△",
+                                            "color":  "#7c3aed"
+                                        },
+                                        {
+                                            "key":  "business",
+                                            "label":  "业务理解",
+                                            "score":  80,
+                                            "level":  "稳定优势",
+                                            "confidence":  0.7,
+                                            "summary":  "有业务结果支撑（销售额、利润率），能进行客户分层和高潜识别，参与市场拓展计划制定。但ROI分析、大客户解决方案式销售能力待加强，业务理解偏向执行层，缺乏战略经营视角。",
+                                            "evidence":  [
+                                                             "{\"sourceType\": \"project\", \"sourceId\": \"p-004\"}",
+                                                             "{\"sourceType\": \"project\", \"sourceId\": \"p-006\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-007\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-011\"}",
+                                                             "{\"sourceType\": \"performance\", \"sourceId\": \"pf-012\"}"
+                                                         ],
+                                            "risk":  "",
+                                            "suggestion":  "",
+                                            "icon":  "◈",
+                                            "color":  "#be123c"
+                                        },
+                                        {
+                                            "key":  "execution",
+                                            "label":  "执行稳定性",
+                                            "score":  85,
+                                            "level":  "稳定优势",
+                                            "confidence":  0.9,
+                                            "summary":  "考勤数据良好，6个月出勤稳定（稳定性94-98），加班较多，仅2次轻微迟到。订单跟进细致，客户维护主动。执行层面表现优秀，但注意考勤数据仅反映基础执行，未包含复杂任务下的执行表现。",
+                                            "evidence":  [
+                                                             "{\"sourceType\": \"attendance\", \"sourceId\": \"att-007\"}",
+                                                             "{\"sourceType\": \"attendance\", \"sourceId\": \"att-008\"}",
+                                                             "{\"sourceType\": \"attendance\", \"sourceId\": \"att-009\"}",
+                                                             "{\"sourceType\": \"attendance\", \"sourceId\": \"att-010\"}",
+                                                             "{\"sourceType\": \"attendance\", \"sourceId\": \"att-011\"}",
+                                                             "{\"sourceType\": \"attendance\", \"sourceId\": \"att-012\"}"
+                                                         ],
+                                            "risk":  "",
+                                            "suggestion":  "",
+                                            "icon":  "✓",
+                                            "color":  "#15803d"
+                                        }
+                                    ],
+                     "strengths":  [
+                                       "[{\"sourceType\":\"project\",\"sourceId\":\"p-004\"},{\"sourceType\":\"project\",\"sourceId\":\"p-006\"},{\"sourceType\":\"performance\",\"sourceId\":\"pf-007\"}]",
+                                       "[{\"sourceType\":\"attendance\",\"sourceId\":\"att-009\"},{\"sourceType\":\"performance\",\"sourceId\":\"pf-009\"}]",
+                                       "[{\"sourceType\":\"performance\",\"sourceId\":\"pf-008\"},{\"sourceType\":\"learning\",\"sourceId\":\"learn\"}]",
+                                       "[{\"sourceType\":\"performance\",\"sourceId\":\"pf-007\"},{\"sourceType\":\"education\",\"sourceId\":\"edu\"}]"
+                                   ],
+                     "gaps":  [
+                                  "[{\"sourceType\":\"performance\",\"sourceId\":\"pf-007\"},{\"sourceType\":\"performance\",\"sourceId\":\"pf-008\"}]",
+                                  "[{\"sourceType\":\"performance\",\"sourceId\":\"pf-009\"},{\"sourceType\":\"project\",\"sourceId\":\"p-004\"}]",
+                                  "[{\"sourceType\":\"performance\",\"sourceId\":\"pf-010\"},{\"sourceType\":\"performance\",\"sourceId\":\"pf-011\"}]",
+                                  "[{\"sourceType\":\"performance\",\"sourceId\":\"pf-012\"}]"
+                              ],
+                     "priorities":  [
+                                        "提升B2B市场数据分析与策略规划能力：围绕销售漏斗、行业研究、ROI分析进行系统性学习，支撑从执行到策略的转型。",
+                                        "增强跨部门项目协作与交付管理：主动承担跨部门协调任务，学习项目管理方法，积累多角色协作经验。",
+                                        "培养团队带教和管理意识：通过带新人或担任项目负责人，逐步锻炼团队领导力和资源统筹能力。"
+                                    ],
+                     "recommendation":  "该员工专业执行能力强、学习意愿好，具备向海外市场经理发展的潜力。当前核心短板在于策略规划、项目协作和团队管理经验不足。建议聚焦前两项短板优先突破，同时逐步接触管理职责，为晋升铺路。",
+                     "learningResources":  [
+                                               "{\"type\":\"课程\",\"title\":\"销售漏斗数据分析与客户管理\",\"description\":\"系统学习线索追踪、转化率优化、客户分层等数据分析方法。\"}",
+                                               "{\"type\":\"课程\",\"title\":\"项目交付与跨部门协作\",\"description\":\"学习项目目标拆解、进度质量风险闭环、干系人沟通等核心技能。\"}",
+                                               "{\"type\":\"课程\",\"title\":\"大客户解决方案式销售\",\"description\":\"提升复杂销售场景下的沟通、方案设计及商务谈判能力。\"}",
+                                               "{\"type\":\"实践\",\"title\":\"主导内部小型项目或带教新员工\",\"description\":\"通过担任项目负责人或mentor，积累团队管理和项目交付实践经验。\"}"
+                                           ],
+                     "developmentPlan":  [
+                                             {
+                                                 "phase":  "0-30 天",
+                                                 "focus":  "数据化与行业研究能力提升",
+                                                 "actions":  [
+                                                                 "完成销售漏斗数据分析专项学习，掌握线索流转和转化率优化方法。",
+                                                                 "选择1-2个核心海外市场（如北美、东南亚），进行行业调研并形成结构化报告。",
+                                                                 "与主管对齐当前客户数据，建立关键指标跟踪表。"
+                                                             ],
+                                                 "output":  "一份所在海外市场的行业调研报告及销售漏斗优化建议文档。",
+                                                 "owner":  "employee",
+                                                 "reviewMethod":  "主管审阅调研报告和数据跟踪表，给予反馈。"
+                                             },
+                                             {
+                                                 "phase":  "31-60 天",
+                                                 "focus":  "跨部门协作与项目管理实战",
+                                                 "actions":  [
+                                                                 "主动加入或发起一个跨部门项目（如广告投放优化、客户订单协同），担任模块负责人。",
+                                                                 "应用项目管理工具（如甘特图、周报），进行目标拆解和进度跟踪。",
+                                                                 "定期组织项目同步会，锻炼跨部门协调和沟通能力。"
+                                                             ],
+                                                 "output":  "项目推进计划、周进展记录及项目结束后的复盘报告。",
+                                                 "owner":  "employee",
+                                                 "reviewMethod":  "项目评审会，由主管和相关部门负责人评估协作及交付表现。"
+                                             },
+                                             {
+                                                 "phase":  "61-90 天",
+                                                 "focus":  "团队管理与策略思维启蒙",
+                                                 "actions":  [
+                                                                 "担任1-2名新员工的入职引导人，制定带教计划并进行每周辅导。",
+                                                                 "参与或旁听部门市场策略会议，学习年度/季度市场计划的制定逻辑。",
+                                                                 "撰写一份简短的海外市场拓展草案，包含目标、策略、资源需求。"
+                                                             ],
+                                                 "output":  "带教计划及总结、市场拓展计划草案、个人管理能力自评。",
+                                                 "owner":  "employee",
+                                                 "reviewMethod":  "主管和HRBP共同评估带教及计划草案，进行360反馈。"
+                                             }
+                                         ],
+                     "review":  {
+                                    "reviewStatus":  "ai_generated",
+                                    "reviewRequired":  true,
+                                    "reviewRoles":  [
+                                                        "employee",
+                                                        "manager",
+                                                        "HRBP"
+                                                    ],
+                                    "reviewNotes":  [
+
+                                                    ]
+                                },
+                     "caution":  "本分析仅用于员工发展建议和成长辅导，不用于自动定级、淘汰、薪酬或晋升决策；最终结论需由员工、主管和 HRBP 共同确认。",
+                     "workflowRunId":  "ae025a2c-94ff-4589-bdd9-5dd0e814f45d"
+                 }
+}
