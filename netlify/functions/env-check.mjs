@@ -16,6 +16,11 @@ function safeHost(url) {
   }
 }
 
+function difyTimeoutMs() {
+  const configured = Number(process.env.DIFY_TIMEOUT_MS || 900000);
+  return Number.isFinite(configured) ? Math.max(configured, 900000) : 900000;
+}
+
 export default async function handler(request) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
   if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed' }, 405);
@@ -30,7 +35,7 @@ export default async function handler(request) {
     hasDifyWorkflowId: hasValue(process.env.DIFY_WORKFLOW_ID),
     difyApiHost: safeHost(apiUrl),
     responseMode: process.env.DIFY_RESPONSE_MODE || 'streaming',
-    timeoutMs: Number(process.env.DIFY_TIMEOUT_MS || 300000),
+    timeoutMs: difyTimeoutMs(),
     deployContext: process.env.CONTEXT || '',
     checkedAt: new Date().toISOString()
   });

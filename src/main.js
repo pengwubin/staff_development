@@ -922,9 +922,10 @@ function sleep(ms) {
 }
 
 async function waitForAnalysisJob(jobId) {
-  const maxAttempts = 96;
+  const maxAttempts = 240;
+  const pollIntervalMs = 5000;
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    await sleep(5000);
+    await sleep(pollIntervalMs);
     const response = await fetch(`./api/analysis-status?jobId=${encodeURIComponent(jobId)}`, {
       headers: { Accept: 'application/json' }
     });
@@ -933,7 +934,7 @@ async function waitForAnalysisJob(jobId) {
     if (payload.status === 'succeeded') return payload;
     if (payload.status === 'failed') throw new Error(payload.error || 'Dify 后台分析任务失败');
   }
-  throw new Error('Dify 后台分析任务超时，请稍后在日志中确认结果');
+  throw new Error('Dify 后台分析任务超过 20 分钟仍未返回，请在 Dify 日志和 Netlify Functions 日志中确认是否仍在运行');
 }
 
 async function readErrorResponse(response, fallback) {

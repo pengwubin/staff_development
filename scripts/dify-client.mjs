@@ -31,6 +31,7 @@ function loadDotEnv(root) {
 
 function config(root) {
   loadDotEnv(root);
+  const configuredTimeoutMs = Number(process.env.DIFY_TIMEOUT_MS || 900000);
   return {
     apiKey: process.env.DIFY_API_KEY || '',
     apiUrl: (process.env.DIFY_API_URL || 'https://api.dify.ai/v1').replace(/\/+$/, ''),
@@ -38,7 +39,7 @@ function config(root) {
     userPrefix: process.env.DIFY_USER || 'employee-growth-demo',
     analysisMode: process.env.DIFY_ANALYSIS_MODE || 'demo',
     operatorRole: process.env.DIFY_OPERATOR_ROLE || 'HRBP',
-    timeoutMs: Number(process.env.DIFY_TIMEOUT_MS || 300000),
+    timeoutMs: Number.isFinite(configuredTimeoutMs) ? Math.max(configuredTimeoutMs, 900000) : 900000,
     responseMode: process.env.DIFY_RESPONSE_MODE || 'streaming'
   };
 }
