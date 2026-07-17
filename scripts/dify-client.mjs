@@ -308,8 +308,6 @@ async function parseStreamingWorkflow(response) {
 
   const decoder = new TextDecoder();
   let buffer = '';
-  let finalPayload = null;
-
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -341,13 +339,13 @@ async function parseStreamingWorkflow(response) {
       }
 
       if (event.event === 'workflow_finished') {
-        finalPayload = event;
+        await reader.cancel().catch(() => {});
+        return event;
       }
     }
   }
 
-  if (!finalPayload) throw new Error('Dify streaming did not return workflow_finished');
-  return finalPayload;
+  throw new Error('Dify streaming did not return workflow_finished');
 }
 
 export async function callDifyWorkflow(employee, root) {
