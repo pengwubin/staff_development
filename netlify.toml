@@ -19,3 +19,8 @@
   from = "/api/analysis-status"
   to = "/.netlify/functions/analysis-status"
   status = 200
+
+[[redirects]]
+  from = "/api/env-check"
+  to = "/.netlify/functions/env-check"
+  status = 200

@@ -1,4 +1,4 @@
-import { jsonResponse, saveJob } from './_shared.mjs';
+import { jsonResponse, loadDotEnv, saveJob } from './_shared.mjs';
 
 export const config = {
   path: '/api/analyze-employee'
@@ -9,6 +9,15 @@ export default async function handler(request) {
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed' }, 405);
 
   try {
+    loadDotEnv();
+
+    if (!process.env.DIFY_API_KEY) {
+      return jsonResponse({
+        code: 'DIFY_API_KEY_MISSING',
+        error: 'Netlify Functions 未读取到 DIFY_API_KEY，请确认环境变量 Scope 包含 Functions，并在保存后重新部署。'
+      }, 500);
+    }
+
     const body = await request.json();
     const employee = body.employee || body;
     const jobId = crypto.randomUUID();

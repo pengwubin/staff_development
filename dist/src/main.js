@@ -849,6 +849,7 @@ function renderAnalysisPage() {
         <span class="title-icon">◇</span>
         <h2>${escapeHtml(employee.name)}的能力分析</h2>
         <p>尚未生成 Dify 能力分析结果。</p>
+        ${state.analysisError ? `<p class="json-error">${escapeHtml(state.analysisError)}</p>` : ''}
         <button type="button" class="primary-button" data-refresh-analysis="${employee.id}"><span>◇</span>生成能力分析</button>
       </section>
     `);
@@ -927,12 +928,21 @@ async function waitForAnalysisJob(jobId) {
     const response = await fetch(`./api/analysis-status?jobId=${encodeURIComponent(jobId)}`, {
       headers: { Accept: 'application/json' }
     });
-    if (!response.ok) throw new Error(`分析任务查询失败：HTTP ${response.status}`);
+    if (!response.ok) throw new Error(await readErrorResponse(response, '分析任务查询失败'));
     const payload = await response.json();
     if (payload.status === 'succeeded') return payload;
     if (payload.status === 'failed') throw new Error(payload.error || 'Dify 后台分析任务失败');
   }
   throw new Error('Dify 后台分析任务超时，请稍后在日志中确认结果');
+}
+
+async function readErrorResponse(response, fallback) {
+  try {
+    const payload = await response.json();
+    return payload.error || payload.message || `${fallback}：HTTP ${response.status}`;
+  } catch {
+    return `${fallback}：HTTP ${response.status}`;
+  }
 }
 
 async function requestAnalysis(employee) {
@@ -946,7 +956,7 @@ async function requestAnalysis(employee) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ employee })
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new Error(await readErrorResponse(response, '服务端分析失败'));
     let payload = await response.json();
     if (payload.jobId && !payload.analysis) {
       payload = await waitForAnalysisJob(payload.jobId);
@@ -959,7 +969,7 @@ async function requestAnalysis(employee) {
       state.analysisError = `Dify 暂未返回有效结果，已使用本地兜底模型：${payload.fallbackReason}`;
     }
   } catch (error) {
-    state.analysisError = `服务端分析失败，已使用本地前端兜底模型：${error.message}`;
+    state.analysisError = `服务端分析失败：${error.message}`;
   } finally {
     state.analysisLoadingId = '';
     render();
