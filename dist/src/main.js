@@ -307,6 +307,7 @@ let state = {
   importResult: '',
   detailTab: 'projects',
   analysisById: {},
+  analysisJobById: {},
   analysisLoadingId: '',
   analysisError: ''
 };
@@ -946,20 +947,32 @@ async function readErrorResponse(response, fallback) {
   }
 }
 
-async function requestAnalysis(employee) {
+async function requestAnalysis(employee, options = {}) {
   if (!employee || window.location.protocol === 'file:') return;
+  if (state.analysisLoadingId === employee.id) return;
+  const force = options.force === true && !state.analysisJobById[employee.id];
   state.analysisLoadingId = employee.id;
   state.analysisError = '';
   render();
   try {
-    const response = await fetch('./api/analyze-employee', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ employee })
-    });
-    if (!response.ok) throw new Error(await readErrorResponse(response, '服务端分析失败'));
-    let payload = await response.json();
+    let payload;
+    const existingJobId = state.analysisJobById[employee.id];
+    if (existingJobId && !force) {
+      payload = await waitForAnalysisJob(existingJobId);
+    } else {
+      const response = await fetch('./api/analyze-employee', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ employee, force })
+      });
+      if (!response.ok) throw new Error(await readErrorResponse(response, '服务端分析失败'));
+      payload = await response.json();
+    }
     if (payload.jobId && !payload.analysis) {
+      state.analysisJobById = {
+        ...state.analysisJobById,
+        [employee.id]: payload.jobId
+      };
       payload = await waitForAnalysisJob(payload.jobId);
     }
     state.analysisById = {
@@ -972,6 +985,10 @@ async function requestAnalysis(employee) {
   } catch (error) {
     state.analysisError = `服务端分析失败：${error.message}`;
   } finally {
+    if (state.analysisById[employee.id]) {
+      const { [employee.id]: _doneJobId, ...restJobs } = state.analysisJobById;
+      state.analysisJobById = restJobs;
+    }
     state.analysisLoadingId = '';
     render();
   }
@@ -982,7 +999,7 @@ function bindEvents() {
     button.addEventListener('click', () => {
       state.view = button.dataset.view;
       render();
-      if (state.view === 'analysis') requestAnalysis(selectedEmployee());
+      if (state.view === 'analysis' && !state.analysisById[selectedEmployee().id]) requestAnalysis(selectedEmployee());
     });
   });
 
@@ -1006,7 +1023,7 @@ function bindEvents() {
   document.querySelectorAll('[data-refresh-analysis]').forEach((button) => {
     button.addEventListener('click', () => {
       state.selectedId = button.dataset.refreshAnalysis;
-      requestAnalysis(selectedEmployee());
+      requestAnalysis(selectedEmployee(), { force: Boolean(state.analysisById[button.dataset.refreshAnalysis]) });
     });
   });
 

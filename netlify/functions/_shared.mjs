@@ -17,7 +17,9 @@ export function jobStore() {
 
 export async function saveJob(jobId, data) {
   const store = jobStore();
+  const current = await store.get(jobId, { type: 'json' }).catch(() => null);
   await store.setJSON(jobId, {
+    ...(current || {}),
     ...data,
     updatedAt: new Date().toISOString()
   });
