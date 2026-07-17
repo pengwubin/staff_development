@@ -1,0 +1,21 @@
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/analyze-employee"
+  to = "/.netlify/functions/analyze-employee"
+  status = 200
+
+[[redirects]]
+  from = "/api/analyze-worker"
+  to = "/.netlify/functions/analyze-worker"
+  status = 200
+
+[[redirects]]
+  from = "/api/analysis-status"
+  to = "/.netlify/functions/analysis-status"
+  status = 200

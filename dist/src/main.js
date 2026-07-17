@@ -916,6 +916,25 @@ async function loadEmployeesFromApi() {
   }
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function waitForAnalysisJob(jobId) {
+  const maxAttempts = 96;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    await sleep(5000);
+    const response = await fetch(`./api/analysis-status?jobId=${encodeURIComponent(jobId)}`, {
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error(`分析任务查询失败：HTTP ${response.status}`);
+    const payload = await response.json();
+    if (payload.status === 'succeeded') return payload;
+    if (payload.status === 'failed') throw new Error(payload.error || 'Dify 后台分析任务失败');
+  }
+  throw new Error('Dify 后台分析任务超时，请稍后在日志中确认结果');
+}
+
 async function requestAnalysis(employee) {
   if (!employee || window.location.protocol === 'file:') return;
   state.analysisLoadingId = employee.id;
@@ -928,7 +947,10 @@ async function requestAnalysis(employee) {
       body: JSON.stringify({ employee })
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
+    let payload = await response.json();
+    if (payload.jobId && !payload.analysis) {
+      payload = await waitForAnalysisJob(payload.jobId);
+    }
     state.analysisById = {
       ...state.analysisById,
       [employee.id]: payload.analysis || payload

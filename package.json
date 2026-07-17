@@ -4,6 +4,8 @@
     "build": "node scripts/build.mjs",
     "preview": "node scripts/dev-server.mjs --dist"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@netlify/blobs": "^9.1.2"
+  },
   "devDependencies": {}
 }
